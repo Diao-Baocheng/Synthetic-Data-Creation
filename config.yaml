@@ -1,0 +1,34 @@
+# 统一参数登记（与 baseline_model.py 当前 parse_args 保持一致）
+# 注意：当前训练脚本不自动读取本文件，仅用于组内协作对齐。
+
+project:
+  name: Synthetic-Data-Creation
+  task: prostate_patch_classification
+  classes: [G3, G4, G5, normal, stroma]
+
+cli_defaults:
+  train-csv-path: null
+  test-csv-path: null
+  csv-path: ./dataset.csv
+  epochs: 20
+  batch-size: 16
+  num-workers: 2
+  gradient-accum-steps: 2
+  lr: 1.0e-4
+  weight-decay: 1.0e-4
+  val-split: 0.2
+  image-size: 224
+  seed: 42
+  save-path: ./best_resnet50_patch_majority_vote.pth
+
+recommended_run:
+  train-csv-path: ./train_dataset.csv
+  test-csv-path: ./test_dataset.csv
+
+evaluation:
+  primary-metric: test_slide_acc_majority_voting
+  secondary-metric: test_patch_acc
+
+notes: |
+  - 组内实验优先使用显式 train/test CSV，不建议用单 CSV 随机拆分。
+  - 若要让该配置生效，需要在 baseline_model.py 中增加 YAML 读取逻辑。
